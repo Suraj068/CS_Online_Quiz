@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CodeQuiz Pro — BCA & BSc CS</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+  <header class="topbar">
+    <div class="brand"><span class="brand-icon">⌘</span><div><strong>CodeQuiz</strong><small>BCA & BSc Computer Science</small></div></div>
+    <div class="pill">Online Assessment</div>
+  </header>
+
+  <main class="hero">
+    <section class="hero-copy">
+      <div class="eyebrow">🎓 STUDENT ASSESSMENT PORTAL</div>
+      <h1>Test your <span>Computer Science</span> knowledge.</h1>
+      <p>Practice programming, databases, operating systems, web technology and computer fundamentals in a focused online quiz.</p>
+      <div class="feature-row">
+        <span>⏱ Timed</span><span>📝 MCQ Based</span><span>🛡 Tab Monitoring</span>
+      </div>
+    </section>
+
+    <section class="card start-card">
+      <h2>Start your quiz</h2>
+      <p class="muted">Enter your details to begin the assessment.</p>
+      <form id="startForm">
+        <label>Student Name<input id="studentName" required maxlength="60" placeholder="Enter your full name"></label>
+        <label>Registration / Roll No.<input id="studentId" required maxlength="30" placeholder="e.g. BCA2026-001"></label>
+        <label>Course
+          <select id="course">
+            <option value="BCA">BCA</option>
+            <option value="BSc CS">BSc Computer Science</option>
+          </select>
+        </label>
+        <div class="info-box"><strong>Before you start</strong><ul><li>25 questions · 20 minutes</li><li>Switching tabs/windows is monitored.</li><li>3 violations will automatically submit the quiz.</li></ul></div>
+        <button class="btn primary" type="submit">Start Quiz →</button>
+      </form>
+    </section>
+  </main>
+
+  <section class="instructions">
+    <div><b>25</b><span>Questions</span></div>
+    <div><b>20 min</b><span>Time limit</span></div>
+    <div><b>3</b><span>Max tab violations</span></div>
+    <div><b>+1</b><span>Each correct answer</span></div>
+  </section>
+</div>
+<script>
+document.getElementById("startForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const student = {
+    name: document.getElementById("studentName").value.trim(),
+    id: document.getElementById("studentId").value.trim(),
+    course: document.getElementById("course").value
+  };
+  sessionStorage.setItem("quizStudent", JSON.stringify(student));
+  sessionStorage.removeItem("quizResult");
+  location.href = "quiz.html";
+});
+</script>
+</body>
+</html>

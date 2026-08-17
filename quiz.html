@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CodeQuiz Pro — Assessment</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="quiz-page">
+<header class="topbar">
+  <div class="brand"><span class="brand-icon">⌘</span><div><strong>CodeQuiz</strong><small>Secure Assessment</small></div></div>
+  <div class="exam-status"><span class="status-dot"></span> Exam in progress <span id="timer">10:00</span></div>
+</header>
+
+<main class="quiz-layout">
+  <section>
+    <div class="quiz-head">
+      <div><div class="eyebrow">COMPUTER SCIENCE QUIZ</div><h1 id="welcome"></h1></div>
+      <button class="btn danger-outline" id="submitBtn">Submit Quiz</button>
+    </div>
+
+    <div class="progress-wrap"><div class="progress-label"><span id="progressText">Question 1 of 10</span><span id="answeredText">0 answered</span></div><div class="progress"><div id="progressBar"></div></div></div>
+
+    <article class="card question-card">
+      <div class="question-meta"><span id="questionNo">01</span><span id="category">Programming</span></div>
+      <h2 id="question"></h2>
+      <div id="options" class="options"></div>
+      <div class="nav-row"><button class="btn secondary" id="prevBtn">← Previous</button><button class="btn primary" id="nextBtn">Next →</button></div>
+    </article>
+
+    <div id="warning" class="warning hidden"></div>
+  </section>
+
+  <aside class="card side-card">
+    <div class="student-box"><div class="avatar" id="avatar">S</div><div><b id="studentNameSide"></b><small id="studentCourse"></small></div></div>
+    <hr>
+    <h3>Question Navigator</h3>
+    <div id="navigator" class="navigator"></div>
+    <div class="legend"><span><i class="answered"></i> Answered</span><span><i></i> Unanswered</span></div>
+    <div class="security"><b>🛡 Anti-switch monitoring</b><p>Tab/window changes are recorded. <strong id="violations">0/3</strong> violations used.</p></div>
+  </aside>
+</main>
+<script src="questions.js"></script>
+<script src="quiz.js"></script>
+</body>
+</html>

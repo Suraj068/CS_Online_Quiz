@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CodeQuiz Pro — Result</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+<header class="topbar">
+  <div class="brand"><span class="brand-icon">⌘</span><div><strong>CodeQuiz</strong><small>Result Center</small></div></div>
+  <a class="btn secondary" href="index.html">New Quiz</a>
+</header>
+<main class="result-main">
+  <section class="card result-card">
+    <div class="result-icon">✓</div>
+    <div class="eyebrow">ASSESSMENT COMPLETE</div>
+    <h1 id="resultTitle">Great work!</h1>
+    <p id="resultSub" class="muted"></p>
+    <div class="score-ring"><strong id="score">0</strong><span>/ 10</span></div>
+    <div class="result-grid">
+      <div><b id="correct">0</b><span>Correct</span></div>
+      <div><b id="wrong">0</b><span>Wrong</span></div>
+      <div><b id="unanswered">0</b><span>Unanswered</span></div>
+      <div><b id="violationsResult">0</b><span>Violations</span></div>
+    </div>
+    <div class="result-actions"><button class="btn primary" onclick="location.href='index.html'">Take Another Quiz</button><button class="btn secondary" id="leaderboardBtn">View Leaderboard</button></div>
+  </section>
+
+  <section class="card leaderboard-card" id="leaderboardSection">
+    <div class="section-head"><div><div class="eyebrow">TOP SCORES</div><h2>Leaderboard</h2></div><button class="btn small danger-outline" id="clearBoard">Clear Scores</button></div>
+    <div id="leaderboard"></div>
+  </section>
+</main>
+</div>
+<script src="result.js"></script>
+</body>
+</html>
